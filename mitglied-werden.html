@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B0B0B">
 <title>Mitglied werden – crazytable</title>
 <meta name="description" content="Mitglied werden im Weinclub crazytable: CHF 350 pro Jahr, zwei Degustationen inklusive Menü, Anteil am Clubkeller. Aufnahme auf Empfehlung.">
 <meta property="og:title" content="Mitglied werden – crazytable">
 <meta property="og:description" content="Mitglied werden im Weinclub crazytable: CHF 350 pro Jahr, zwei Degustationen inklusive Menü, Anteil am Clubkeller. Aufnahme auf Empfehlung.">
 <meta property="og:type" content="website">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=4a36a84e">
-<script src="/js/main.js" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=a45011f7">
+<script src="/js/main.js?v=94da50a0" defer></script>
 </head>
 <body>
 <div class="site-header-bar"><header class="site-header">
-  <a class="logo" href="/" aria-label="crazytable – Startseite"><img src="/img/logo-wordmark.png" alt="crazytable"></a>
-  <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('is-open');this.setAttribute('aria-expanded',n.classList.contains('is-open'))"><span></span><span></span><span></span></button>
+  <a class="logo" href="/" aria-label="crazytable – Startseite"><img src="/img/logo-wordmark.png" alt="crazytable" width="652" height="187"></a>
+  <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   <nav class="nav" id="nav" aria-label="Hauptnavigation">
     <a href="/verein">Verein</a>
     <a href="/anlaesse">Anlässe</a>
@@ -50,17 +52,17 @@
     <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
     <h2 style="font-size:36px;margin-bottom:8px">Anmeldung</h2>
     <div class="form-2">
-      <div class="field"><label for="a-vn">Vorname *</label><input id="a-vn" name="vorname" type="text" required></div>
-      <div class="field"><label for="a-nn">Nachname *</label><input id="a-nn" name="nachname" type="text" required></div>
+      <div class="field"><label for="a-vn">Vorname *</label><input id="a-vn" name="vorname" type="text" autocomplete="given-name" required></div>
+      <div class="field"><label for="a-nn">Nachname *</label><input id="a-nn" name="nachname" type="text" autocomplete="family-name" required></div>
     </div>
-    <div class="field"><label for="a-adr">Adresse *</label><input id="a-adr" name="adresse" type="text" required></div>
+    <div class="field"><label for="a-adr">Adresse *</label><input id="a-adr" name="adresse" type="text" autocomplete="street-address" required></div>
     <div class="form-2">
       <div class="field"><label for="a-plz">PLZ / Ort *</label><input id="a-plz" name="plz_ort" type="text" required></div>
-      <div class="field"><label for="a-geb">Geburtsdatum *</label><input id="a-geb" name="geburtsdatum" type="date" required></div>
+      <div class="field"><label for="a-geb">Geburtsdatum *</label><input id="a-geb" name="geburtsdatum" type="date" autocomplete="bday" required></div>
     </div>
     <div class="form-2">
-      <div class="field"><label for="a-em">E-Mail *</label><input id="a-em" name="email" type="email" required></div>
-      <div class="field"><label for="a-tel">Telefon *</label><input id="a-tel" name="telefon" type="tel" required></div>
+      <div class="field"><label for="a-em">E-Mail *</label><input id="a-em" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+      <div class="field"><label for="a-tel">Telefon *</label><input id="a-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></div>
     </div>
     <div class="field"><label for="a-emp">Auf Empfehlung von *</label><input id="a-emp" name="empfehlung" type="text" placeholder="Name des Mitglieds" required></div>
     <div class="field"><label for="a-msg">Bemerkung</label><textarea id="a-msg" name="bemerkung" rows="3"></textarea></div>
@@ -80,10 +82,10 @@
     <input type="hidden" name="form-name" value="kontakt">
     <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
     <div class="form-2">
-      <div class="field"><label for="k-vn">Vorname</label><input id="k-vn" name="vorname" type="text" required></div>
-      <div class="field"><label for="k-nn">Nachname</label><input id="k-nn" name="nachname" type="text" required></div>
+      <div class="field"><label for="k-vn">Vorname</label><input id="k-vn" name="vorname" type="text" autocomplete="given-name" required></div>
+      <div class="field"><label for="k-nn">Nachname</label><input id="k-nn" name="nachname" type="text" autocomplete="family-name" required></div>
     </div>
-    <div class="field"><label for="k-em">E-Mail</label><input id="k-em" name="email" type="email" required></div>
+    <div class="field"><label for="k-em">E-Mail</label><input id="k-em" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="field"><label for="k-msg">Nachricht</label><textarea id="k-msg" name="nachricht" rows="4" required></textarea></div>
     <button class="btn btn-outline" type="submit" style="align-self:flex-start">Nachricht senden</button>
   </form>
@@ -93,7 +95,7 @@
 <div class="site-footer-bar"><footer class="site-footer">
   <div class="footer-grid">
     <div>
-      <img src="/img/logo-wordmark.png" alt="crazytable" style="width:170px;height:auto">
+      <img src="/img/logo-wordmark.png" alt="crazytable" width="652" height="187" loading="lazy" style="width:170px;height:auto">
       <span style="color:#9A9E9E;line-height:1.6">Weinclub crazytable<br>Kirchberg BE</span>
     </div>
     <div><span class="h">Club</span><a href="/verein">Verein &amp; Vorstand</a><a href="/anlaesse">Anlässe</a><a href="/weinkeller">Weinkeller</a><a href="/weinkarte">Weinkarte</a></div>

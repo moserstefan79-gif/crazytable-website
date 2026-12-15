@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B0B0B">
 <title>Weinkarte – crazytable</title>
 <meta name="description" content="Die Weinkarte des Weinclubs crazytable: alle Regionen, aus denen wir an unseren Anlässen getrunken haben, mit kurzen Porträts und den Begriffen, die man dazu kennen sollte.">
 <meta property="og:title" content="Weinkarte – crazytable">
 <meta property="og:description" content="Die Weinkarte des Weinclubs crazytable: alle Regionen, aus denen wir an unseren Anlässen getrunken haben, mit kurzen Porträts und den Begriffen, die man dazu kennen sollte.">
 <meta property="og:type" content="website">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=4a36a84e">
-<script src="/js/main.js" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=a45011f7">
+<script src="/js/main.js?v=94da50a0" defer></script>
 </head>
 <body>
 <div class="site-header-bar"><header class="site-header">
-  <a class="logo" href="/" aria-label="crazytable – Startseite"><img src="/img/logo-wordmark.png" alt="crazytable"></a>
-  <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('is-open');this.setAttribute('aria-expanded',n.classList.contains('is-open'))"><span></span><span></span><span></span></button>
+  <a class="logo" href="/" aria-label="crazytable – Startseite"><img src="/img/logo-wordmark.png" alt="crazytable" width="652" height="187"></a>
+  <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   <nav class="nav" id="nav" aria-label="Hauptnavigation">
     <a href="/verein">Verein</a>
     <a href="/anlaesse">Anlässe</a>
@@ -56,13 +58,13 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/1.6.9/topojson.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js" defer></script>
-  <script src="/js/weinkarte.js" defer></script>
+  <script src="/js/weinkarte.js?v=a0f32dd7" defer></script>
 </section>
 
 <div class="wrap" style="padding:0">
 
 <section class="section stack" style="gap:48px">
-  <div class="between reveal">
+  <div class="between reveal wk-head">
     <h2>Die Regionen</h2>
     <nav class="chips wk-countrynav" aria-label="Länder"><a class="chip" href="#land-schweiz">Schweiz</a><a class="chip" href="#land-italien">Italien</a><a class="chip" href="#land-frankreich">Frankreich</a><a class="chip" href="#land-spanien">Spanien</a><a class="chip" href="#land-portugal">Portugal</a><a class="chip" href="#land-osterreich">Österreich</a><a class="chip" href="#land-deutschland">Deutschland</a><a class="chip" href="#land-argentinien">Argentinien</a><a class="chip" href="#land-mexiko">Mexiko</a><a class="chip" href="#land-usa">USA</a><a class="chip" href="#land-sudafrika">Südafrika</a></nav>
   </div>
@@ -91,7 +93,7 @@
 <div class="site-footer-bar"><footer class="site-footer">
   <div class="footer-grid">
     <div>
-      <img src="/img/logo-wordmark.png" alt="crazytable" style="width:170px;height:auto">
+      <img src="/img/logo-wordmark.png" alt="crazytable" width="652" height="187" loading="lazy" style="width:170px;height:auto">
       <span style="color:#9A9E9E;line-height:1.6">Weinclub crazytable<br>Kirchberg BE</span>
     </div>
     <div><span class="h">Club</span><a href="/verein">Verein &amp; Vorstand</a><a href="/anlaesse">Anlässe</a><a href="/weinkeller">Weinkeller</a><a href="/weinkarte">Weinkarte</a></div>

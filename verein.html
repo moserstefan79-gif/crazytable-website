@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B0B0B">
 <title>Verein & Vorstand – crazytable</title>
 <meta name="description" content="Vorstand, Hauptversammlung und Ideenbox des Weinclubs crazytable in Kirchberg BE.">
 <meta property="og:title" content="Verein & Vorstand – crazytable">
 <meta property="og:description" content="Vorstand, Hauptversammlung und Ideenbox des Weinclubs crazytable in Kirchberg BE.">
 <meta property="og:type" content="website">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=4a36a84e">
-<script src="/js/main.js" defer></script>
+<link rel="stylesheet" href="/css/style.css?v=a45011f7">
+<script src="/js/main.js?v=94da50a0" defer></script>
 </head>
 <body>
 <div class="site-header-bar"><header class="site-header">
-  <a class="logo" href="/" aria-label="crazytable – Startseite"><img src="/img/logo-wordmark.png" alt="crazytable"></a>
-  <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('is-open');this.setAttribute('aria-expanded',n.classList.contains('is-open'))"><span></span><span></span><span></span></button>
+  <a class="logo" href="/" aria-label="crazytable – Startseite"><img src="/img/logo-wordmark.png" alt="crazytable" width="652" height="187"></a>
+  <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   <nav class="nav" id="nav" aria-label="Hauptnavigation">
     <a href="/verein" class="is-active">Verein</a>
     <a href="/anlaesse">Anlässe</a>
@@ -38,7 +40,7 @@
 <section class="section stack" style="gap:40px;padding-top:24px">
   <h2>Vorstand</h2>
   <div class="people people-board">
-    <article class="person"><div class="ph ratio-11" style="padding:0;overflow:hidden"><img class="img-cover" src="/img/stefan.jpg" alt="Stefan Moser" loading="lazy"></div><div class="stack-sm stack" style="gap:4px"><h3>Stefan Moser</h3><span class="role">Präsident</span><a href="mailto:stefan.moser@crazytable.ch">stefan.moser@crazytable.ch</a></div></article>
+    <article class="person"><div class="ph ratio-11" style="padding:0;overflow:hidden"><img class="img-cover" src="/img/stefan.jpg" alt="Stefan Moser" loading="lazy" decoding="async"></div><div class="stack-sm stack" style="gap:4px"><h3>Stefan Moser</h3><span class="role">Präsident</span><a href="mailto:stefan.moser@crazytable.ch">stefan.moser@crazytable.ch</a></div></article>
     <p class="lead" style="max-width:none">Der Vorstand führt den Club mit leichter Hand: Jahresprogramm, Weinkeller, Hauptversammlung. Wer mitgestalten will – die Ideenbox ist offen.</p>
   </div>
   <div class="grid-12" style="padding-top:24px;border-top:1px solid var(--line)">
@@ -59,7 +61,7 @@
     <div class="row"><a class="btn btn-ghost" style="border-color:#fff;color:#fff" href="https://kargo68.ch" target="_blank" rel="noopener">kargo68.ch</a><a class="btn btn-ghost" style="border-color:#fff;color:#fff" href="https://maps.google.com/?q=Sulzerstrasse+5,+4528+Zuchwil" target="_blank" rel="noopener">Anfahrt</a></div>
   </div>
   <ul class="facts-inline c9-4" style="color:#E6E8E3;padding-top:12px">
-    <li><b style="color:#fff">Adresse</b>Riverside Zuchwil, Sulzerstrasse 5, 4528 Zuchwil · +41 32 531 70 01</li>
+    <li><b style="color:#fff">Adresse</b>Riverside Zuchwil, Sulzerstrasse 5, 4528 Zuchwil · <a href="tel:+41325317001" style="text-decoration:underline;white-space:nowrap">+41 32 531 70 01</a></li>
     <li><b style="color:#fff">Haus</b>68 Container · Atika (Grill, Mi–Sa) · RISE Rooftop-Bar · Riveryard am Wasser · Lokal · Eventhalle bis 300 Personen</li>
     <li><b style="color:#fff">Bei uns</b>Degustationsabende, Hauptversammlung, Tagesanlässe – am langen Tisch</li>
     <li><b style="color:#fff">Intermezzo</b>im Atika, mittwochs ab 18.30 Uhr, auf kurzfristige Einladung</li>
@@ -96,10 +98,10 @@
     <input type="hidden" name="form-name" value="ideenbox">
     <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
     <div class="form-2">
-      <div class="field"><label for="i-vn">Vorname</label><input id="i-vn" name="vorname" type="text" required></div>
-      <div class="field"><label for="i-nn">Nachname</label><input id="i-nn" name="nachname" type="text" required></div>
+      <div class="field"><label for="i-vn">Vorname</label><input id="i-vn" name="vorname" type="text" autocomplete="given-name" required></div>
+      <div class="field"><label for="i-nn">Nachname</label><input id="i-nn" name="nachname" type="text" autocomplete="family-name" required></div>
     </div>
-    <div class="field"><label for="i-em">E-Mail</label><input id="i-em" name="email" type="email" required></div>
+    <div class="field"><label for="i-em">E-Mail</label><input id="i-em" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="field"><label for="i-idee">Deine Idee</label><textarea id="i-idee" name="idee" rows="5" required></textarea></div>
     <button class="btn btn-primary" type="submit" style="align-self:flex-start">Idee abschicken</button>
   </form>
@@ -109,7 +111,7 @@
 <div class="site-footer-bar"><footer class="site-footer">
   <div class="footer-grid">
     <div>
-      <img src="/img/logo-wordmark.png" alt="crazytable" style="width:170px;height:auto">
+      <img src="/img/logo-wordmark.png" alt="crazytable" width="652" height="187" loading="lazy" style="width:170px;height:auto">
       <span style="color:#9A9E9E;line-height:1.6">Weinclub crazytable<br>Kirchberg BE</span>
     </div>
     <div><span class="h">Club</span><a href="/verein">Verein &amp; Vorstand</a><a href="/anlaesse">Anlässe</a><a href="/weinkeller">Weinkeller</a><a href="/weinkarte">Weinkarte</a></div>

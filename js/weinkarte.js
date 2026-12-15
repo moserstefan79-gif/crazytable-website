@@ -38,11 +38,54 @@
       .on('click', function (d) { go(d.slug); })
       .on('keydown', function (d) { var e = d3.event; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(d.slug); } })
       .append('title').text(function (d) { return d.name; });
+
+    // Grössere, unsichtbare Tippflächen hinter den Punkten (Touch)
+    var layer = d3.select(el).select('g.bubbles');
+    d3.select(el).selectAll('circle.datamaps-bubble').each(function (d) {
+      layer.insert('circle', ':first-child')
+        .attr('class', 'wk-hit').attr('cx', this.getAttribute('cx')).attr('cy', this.getAttribute('cy')).attr('r', 18)
+        .attr('aria-hidden', 'true')
+        .style('fill', 'transparent').style('stroke', 'none').style('cursor', 'pointer')
+        .on('click', function () { go(d.slug); });
+    });
+  }
+
+  // Mobil: lange Regionentexte einklappen, mit «Weiterlesen» öffnen
+  var small = window.matchMedia('(max-width:700px)');
+  function expand(region) {
+    var p = region.querySelector('.wk-region-body > p.is-clamped');
+    var b = region.querySelector('.wk-more');
+    if (p) p.classList.remove('is-clamped');
+    if (b) { b.setAttribute('aria-expanded', 'true'); b.textContent = 'Weniger'; }
+  }
+  function collapse(region) {
+    var p = region.querySelector('.wk-region-body > p:first-child');
+    var b = region.querySelector('.wk-more');
+    if (p) p.classList.add('is-clamped');
+    if (b) { b.setAttribute('aria-expanded', 'false'); b.textContent = 'Weiterlesen'; }
+  }
+  if (small.matches) {
+    Array.prototype.forEach.call(document.querySelectorAll('.wk-region'), function (region) {
+      var p = region.querySelector('.wk-region-body > p:first-child');
+      if (!p || p.textContent.length < 260) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'wk-more';
+      p.parentNode.insertBefore(b, p.nextSibling);
+      collapse(region);
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-expanded') === 'true') { collapse(region); region.scrollIntoView({ block: 'start' }); }
+        else expand(region);
+      });
+    });
+    // Direktlink auf eine Region (z. B. aus dem Lexikon): Text gleich öffnen
+    var openHash = function () { var t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.classList.contains('wk-region')) expand(t); };
+    window.addEventListener('hashchange', openHash); openHash();
   }
 
   function go(slug) {
     var t = document.getElementById(slug);
     if (!t) return;
+    expand(t);
     t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     t.classList.add('is-target');
     setTimeout(function () { t.classList.remove('is-target'); }, 2400);
@@ -58,6 +101,10 @@
       draw();
     });
   });
-  window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(draw, 200); });
+  var lastW = el.clientWidth;
+  window.addEventListener('resize', function () {
+    if (el.clientWidth === lastW) return; lastW = el.clientWidth;
+    clearTimeout(timer); timer = setTimeout(draw, 200);
+  });
   draw();
 })();
