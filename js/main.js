@@ -1,4 +1,20 @@
-// crazytable.ch – kleine, ruhige Animationen. Respektiert "Bewegung reduzieren".
+// crazytable.ch – Menü (mobil) und kleine, ruhige Animationen.
+(function(){
+  var t = document.querySelector('.nav-toggle'), n = document.getElementById('nav');
+  if (!t || !n) return;
+  function set(open){
+    n.classList.toggle('is-open', open);
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    t.setAttribute('aria-label', open ? 'Menü schliessen' : 'Menü öffnen');
+  }
+  t.addEventListener('click', function(){ set(!n.classList.contains('is-open')); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && n.classList.contains('is-open')) { set(false); t.focus(); } });
+  n.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('a')) set(false); });
+  // Tipp ausserhalb des Menüs schliesst es
+  document.addEventListener('click', function(e){ if (n.classList.contains('is-open') && !e.target.closest('.site-header')) set(false); });
+})();
+
+// Animationen. Respektiert "Bewegung reduzieren".
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add(reduce ? 'no-motion' : 'motion');

@@ -4,6 +4,8 @@ Aufruf: python3 build.py  -> schreibt *.html ins gleiche Verzeichnis."""
 import os
 import hashlib as _h
 CSSV = _h.md5(open('css/style.css','rb').read()).hexdigest()[:8]
+JSV = _h.md5(open('js/main.js','rb').read()).hexdigest()[:8]
+WKV = _h.md5(open('js/weinkarte.js','rb').read()).hexdigest()[:8]
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">'
@@ -14,20 +16,22 @@ def head(title, desc, active):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B0B0B">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 {FONTS}
 <link rel="stylesheet" href="/css/style.css?v={CSSV}">
-<script src="/js/main.js" defer></script>
+<script src="/js/main.js?v={JSV}" defer></script>
 </head>
 <body>
 <div class="site-header-bar"><header class="site-header">
-  <a class="logo" href="/" aria-label="crazytable – Startseite"><img src="/img/logo-wordmark.png" alt="crazytable"></a>
-  <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('is-open');this.setAttribute('aria-expanded',n.classList.contains('is-open'))"><span></span><span></span><span></span></button>
+  <a class="logo" href="/" aria-label="crazytable – Startseite"><img src="/img/logo-wordmark.png" alt="crazytable" width="652" height="187"></a>
+  <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   <nav class="nav" id="nav" aria-label="Hauptnavigation">
     <a href="/verein"{' class="is-active"' if active=='verein' else ''}>Verein</a>
     <a href="/anlaesse"{' class="is-active"' if active=='anlaesse' else ''}>Anlässe</a>
@@ -44,7 +48,7 @@ FOOTER = '''</main>
 <div class="site-footer-bar"><footer class="site-footer">
   <div class="footer-grid">
     <div>
-      <img src="/img/logo-wordmark.png" alt="crazytable" style="width:170px;height:auto">
+      <img src="/img/logo-wordmark.png" alt="crazytable" width="652" height="187" loading="lazy" style="width:170px;height:auto">
       <span style="color:#9A9E9E;line-height:1.6">Weinclub crazytable<br>Kirchberg BE</span>
     </div>
     <div><span class="h">Club</span><a href="/verein">Verein &amp; Vorstand</a><a href="/anlaesse">Anlässe</a><a href="/weinkeller">Weinkeller</a><a href="/weinkarte">Weinkarte</a></div>
@@ -72,9 +76,10 @@ IMG = {
 }
 ALB = {'bordeaux':'https://www.flickr.com/photos/197768276@N04/albums/72177720308054037','portugal':'https://www.flickr.com/photos/197768276@N04/albums/72177720311759268','suedamerika':'https://www.flickr.com/photos/197768276@N04/albums/72177720321668673','spanien':'https://www.flickr.com/photos/197768276@N04/albums/72177720326339771','wallis':'https://www.flickr.com/photos/197768276@N04/albums/72177720329907542','toskana':'https://www.flickr.com/photos/197768276@N04/albums/72177720336438916','wild':'https://www.flickr.com/photos/197768276@N04/albums/72177720336449833'}
 
-def ph(label, cls='ratio-45', img=None, alt=''):
+def ph(label, cls='ratio-45', img=None, alt='', eager=False):
     if img:
-        return f'<div class="ph {cls}" style="padding:0;overflow:hidden"><img class="img-cover" src="{img}" alt="{alt}" loading="lazy"></div>'
+        load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+        return f'<div class="ph {cls}" style="padding:0;overflow:hidden"><img class="img-cover" src="{img}" alt="{alt}" {load}></div>'
     return f'<div class="ph {cls}"><span>[{label}]</span></div>'
 
 NEXT_EVENT = '''
@@ -104,7 +109,7 @@ INDEX = head('crazytable – Weinclub in Kirchberg BE', 'Weinclub in Kirchberg B
     <p class="overline">Weinclub — Kirchberg BE — seit 2023</p>
     <h1>Ein Tisch.<br>Viele Gläser.<br><em class="accent">Gute Geschichten.</em></h1>
   </div>
-  <div class="hero-img">{ph('', img='/img/hero.jpg', alt='Weinkeller mit Barriques und Flaschenregal')}</div>
+  <div class="hero-img">{ph('', img='/img/hero.jpg', alt='Weinkeller mit Barriques und Flaschenregal', eager=True)}</div>
   <div class="hero-bottom stack stack-lg">
     <p class="lead" style="max-width:480px">Zweimal im Jahr kommen wir zusammen – zu einem Degustationsabend oder einer Reise, mit Weinen aus aller Welt und den Geschichten dahinter. Und Jahr für Jahr wächst unser gemeinsamer Keller voller Trouvaillen.</p>
     <div class="row">
@@ -517,19 +522,19 @@ WEINKELLER = head('Weinkeller – crazytable', 'Der gemeinsame Weinkeller des We
     <div class="tl-years"><span>2023</span><span>2026</span><span>2029</span><span>2032</span><span>2035</span><span>2038</span><span>2041</span></div>
     <div class="tl-row">
       <span class="tl-label">Pontet-Canet 2023</span>
-      <div class="tl-track"><span class="tl-dot" style="left:0%" title="Kauf 2023"></span><span class="tl-dot" style="left:16.6%" title="Lieferung 2026"></span><span class="tl-wait" style="left:16.6%;width:38.9%"></span><span class="tl-bar" style="left:55.5%;width:44.5%">Trinkfenster ab ca. [2033]</span></div>
+      <div class="tl-track"><span class="tl-dot" style="left:0%" title="Kauf 2023"></span><span class="tl-dot" style="left:16.6%" title="Lieferung 2026"></span><span class="tl-wait" style="left:16.6%;width:38.9%"></span><span class="tl-bar" style="left:55.5%;width:44.5%"><span class="tl-w">Trinkfenster&nbsp;</span>ab ca. [2033]</span></div>
     </div>
     <div class="tl-row">
       <span class="tl-label">Giscours 2020 (6 l)</span>
-      <div class="tl-track"><span class="tl-dot" style="left:0%" title="Kauf 2023"></span><span class="tl-wait" style="left:0%;width:38.9%"></span><span class="tl-bar" style="left:38.9%;width:44.4%">Trinkfenster ab ca. [2030]</span></div>
+      <div class="tl-track"><span class="tl-dot" style="left:0%" title="Kauf 2023"></span><span class="tl-wait" style="left:0%;width:38.9%"></span><span class="tl-bar" style="left:38.9%;width:44.4%"><span class="tl-w">Trinkfenster&nbsp;</span>ab ca. [2030]</span></div>
     </div>
     <div class="tl-row">
       <span class="tl-label">Plansel Selecta 2019</span>
-      <div class="tl-track"><span class="tl-dot" style="left:5.5%" title="Kauf 2024"></span><span class="tl-bar" style="left:5.5%;width:61.1%">Trinkfenster bis 2035</span></div>
+      <div class="tl-track"><span class="tl-dot" style="left:5.5%" title="Kauf 2024"></span><span class="tl-bar" style="left:5.5%;width:61.1%"><span class="tl-w">Trinkfenster&nbsp;</span>bis 2035</span></div>
     </div>
     <div class="tl-row">
       <span class="tl-label">Rosso del Bepi 2016</span>
-      <div class="tl-track"><span class="tl-dot" style="left:11.1%" title="Kauf 2025"></span><span class="tl-bar" style="left:11.1%;width:61.1%">Trinkfenster bis ca. 2036</span></div>
+      <div class="tl-track"><span class="tl-dot" style="left:11.1%" title="Kauf 2025"></span><span class="tl-bar" style="left:11.1%;width:61.1%"><span class="tl-w">Trinkfenster&nbsp;</span>bis ca. 2036</span></div>
     </div>
     <div class="tl-row tl-ghost">
       <span class="tl-label">Investment IV (2027)</span>
@@ -640,7 +645,7 @@ VEREIN = head('Verein & Vorstand – crazytable', 'Vorstand, Hauptversammlung un
     <div class="row"><a class="btn btn-ghost" style="border-color:#fff;color:#fff" href="https://kargo68.ch" target="_blank" rel="noopener">kargo68.ch</a><a class="btn btn-ghost" style="border-color:#fff;color:#fff" href="https://maps.google.com/?q=Sulzerstrasse+5,+4528+Zuchwil" target="_blank" rel="noopener">Anfahrt</a></div>
   </div>
   <ul class="facts-inline c9-4" style="color:#E6E8E3;padding-top:12px">
-    <li><b style="color:#fff">Adresse</b>Riverside Zuchwil, Sulzerstrasse 5, 4528 Zuchwil · +41 32 531 70 01</li>
+    <li><b style="color:#fff">Adresse</b>Riverside Zuchwil, Sulzerstrasse 5, 4528 Zuchwil · <a href="tel:+41325317001" style="text-decoration:underline;white-space:nowrap">+41 32 531 70 01</a></li>
     <li><b style="color:#fff">Haus</b>68 Container · Atika (Grill, Mi–Sa) · RISE Rooftop-Bar · Riveryard am Wasser · Lokal · Eventhalle bis 300 Personen</li>
     <li><b style="color:#fff">Bei uns</b>Degustationsabende, Hauptversammlung, Tagesanlässe – am langen Tisch</li>
     <li><b style="color:#fff">Intermezzo</b>im Atika, mittwochs ab 18.30 Uhr, auf kurzfristige Einladung</li>
@@ -677,10 +682,10 @@ VEREIN = head('Verein & Vorstand – crazytable', 'Vorstand, Hauptversammlung un
     <input type="hidden" name="form-name" value="ideenbox">
     <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
     <div class="form-2">
-      <div class="field"><label for="i-vn">Vorname</label><input id="i-vn" name="vorname" type="text" required></div>
-      <div class="field"><label for="i-nn">Nachname</label><input id="i-nn" name="nachname" type="text" required></div>
+      <div class="field"><label for="i-vn">Vorname</label><input id="i-vn" name="vorname" type="text" autocomplete="given-name" required></div>
+      <div class="field"><label for="i-nn">Nachname</label><input id="i-nn" name="nachname" type="text" autocomplete="family-name" required></div>
     </div>
-    <div class="field"><label for="i-em">E-Mail</label><input id="i-em" name="email" type="email" required></div>
+    <div class="field"><label for="i-em">E-Mail</label><input id="i-em" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="field"><label for="i-idee">Deine Idee</label><textarea id="i-idee" name="idee" rows="5" required></textarea></div>
     <button class="btn btn-primary" type="submit" style="align-self:flex-start">Idee abschicken</button>
   </form>
@@ -711,17 +716,17 @@ MITGLIED = head('Mitglied werden – crazytable', 'Mitglied werden im Weinclub c
     <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
     <h2 style="font-size:36px;margin-bottom:8px">Anmeldung</h2>
     <div class="form-2">
-      <div class="field"><label for="a-vn">Vorname *</label><input id="a-vn" name="vorname" type="text" required></div>
-      <div class="field"><label for="a-nn">Nachname *</label><input id="a-nn" name="nachname" type="text" required></div>
+      <div class="field"><label for="a-vn">Vorname *</label><input id="a-vn" name="vorname" type="text" autocomplete="given-name" required></div>
+      <div class="field"><label for="a-nn">Nachname *</label><input id="a-nn" name="nachname" type="text" autocomplete="family-name" required></div>
     </div>
-    <div class="field"><label for="a-adr">Adresse *</label><input id="a-adr" name="adresse" type="text" required></div>
+    <div class="field"><label for="a-adr">Adresse *</label><input id="a-adr" name="adresse" type="text" autocomplete="street-address" required></div>
     <div class="form-2">
       <div class="field"><label for="a-plz">PLZ / Ort *</label><input id="a-plz" name="plz_ort" type="text" required></div>
-      <div class="field"><label for="a-geb">Geburtsdatum *</label><input id="a-geb" name="geburtsdatum" type="date" required></div>
+      <div class="field"><label for="a-geb">Geburtsdatum *</label><input id="a-geb" name="geburtsdatum" type="date" autocomplete="bday" required></div>
     </div>
     <div class="form-2">
-      <div class="field"><label for="a-em">E-Mail *</label><input id="a-em" name="email" type="email" required></div>
-      <div class="field"><label for="a-tel">Telefon *</label><input id="a-tel" name="telefon" type="tel" required></div>
+      <div class="field"><label for="a-em">E-Mail *</label><input id="a-em" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+      <div class="field"><label for="a-tel">Telefon *</label><input id="a-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></div>
     </div>
     <div class="field"><label for="a-emp">Auf Empfehlung von *</label><input id="a-emp" name="empfehlung" type="text" placeholder="Name des Mitglieds" required></div>
     <div class="field"><label for="a-msg">Bemerkung</label><textarea id="a-msg" name="bemerkung" rows="3"></textarea></div>
@@ -741,10 +746,10 @@ MITGLIED = head('Mitglied werden – crazytable', 'Mitglied werden im Weinclub c
     <input type="hidden" name="form-name" value="kontakt">
     <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
     <div class="form-2">
-      <div class="field"><label for="k-vn">Vorname</label><input id="k-vn" name="vorname" type="text" required></div>
-      <div class="field"><label for="k-nn">Nachname</label><input id="k-nn" name="nachname" type="text" required></div>
+      <div class="field"><label for="k-vn">Vorname</label><input id="k-vn" name="vorname" type="text" autocomplete="given-name" required></div>
+      <div class="field"><label for="k-nn">Nachname</label><input id="k-nn" name="nachname" type="text" autocomplete="family-name" required></div>
     </div>
-    <div class="field"><label for="k-em">E-Mail</label><input id="k-em" name="email" type="email" required></div>
+    <div class="field"><label for="k-em">E-Mail</label><input id="k-em" name="email" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="field"><label for="k-msg">Nachricht</label><textarea id="k-msg" name="nachricht" rows="4" required></textarea></div>
     <button class="btn btn-outline" type="submit" style="align-self:flex-start">Nachricht senden</button>
   </form>
@@ -873,13 +878,13 @@ WEINKARTE = head('Weinkarte – crazytable', 'Die Weinkarte des Weinclubs crazyt
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/1.6.9/topojson.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js" defer></script>
-  <script src="/js/weinkarte.js" defer></script>
+  <script src="/js/weinkarte.js?v={WKV}" defer></script>
 </section>
 
 <div class="wrap" style="padding:0">
 
 <section class="section stack" style="gap:48px">
-  <div class="between reveal">
+  <div class="between reveal wk-head">
     <h2>Die Regionen</h2>
     <nav class="chips wk-countrynav" aria-label="Länder">{COUNTRY_NAV}</nav>
   </div>

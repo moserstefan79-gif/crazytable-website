@@ -443,3 +443,81 @@ em.accent{font-style:italic;color:var(--green)}
 .wk-terms li:target{background:rgba(62,175,200,.12);margin:0 -10px;padding-left:10px;padding-right:10px}
 @media (max-width:980px){.wk-country{grid-template-columns:1fr}.wk-country-h{grid-column:auto;position:static}.wk-regions{grid-column:auto}.wk-region{grid-template-columns:1fr}.wk-terms{columns:1}.wk-terms{grid-column:auto}.wk-map{height:440px}}
 @media (max-width:700px){.wk-mapband{padding-bottom:40px}.wk-map{height:360px}.wk-region-head h3{font-size:28px}.wk-teaser{font-size:19px}}
+
+/* ───────── Mobil-Optimierung (Dez. 2026) ───────── */
+@media (max-width:980px){
+  /* 12er-Raster: 11 Spaltenabstände à 32px waren breiter als ein Handy-Bildschirm → seitliches Scrollen */
+  .grid-12,.feature{column-gap:0}
+  /* Hero-Text nicht mehr nach rechts gerückt */
+  .hero-grid{align-items:stretch}
+}
+@media (max-width:700px){
+  html{scroll-padding-top:84px}
+  /* Kopfzeile bleibt oben, kompakter */
+  .site-header-bar{position:sticky;top:0;z-index:50}
+  .site-header{padding:12px var(--pad);gap:0 16px}
+  .logo img{height:44px}
+  .nav-toggle{width:48px;height:48px;margin-right:-12px}
+  .nav-toggle span{transition:transform .2s,opacity .2s}
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  .nav{gap:0;margin-top:12px;padding-top:8px;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-y:auto}
+  .nav a{display:flex;align-items:center;width:100%;min-height:48px;padding:0}
+  .nav a.is-active{border-bottom:0;color:var(--cyan)}
+  .nav a.nav-cta{justify-content:center;min-height:50px;margin:12px 0 8px;padding:0 22px}
+  .motion .nav a:not(.nav-cta)::after{display:none}
+
+  /* Formulare: 16px verhindert das automatische Hineinzoomen auf dem iPhone */
+  .field input,.field textarea,.field select{font-size:16px}
+  .field input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  .check{font-size:14px;gap:12px;padding:6px 0}
+  .check input{flex:none;width:24px;height:24px;margin-top:0;accent-color:var(--green)}
+
+  /* Tippflächen mindestens 44px */
+  .footer-grid div{gap:0}
+  .footer-grid .h{padding-bottom:6px}
+  .footer-grid a{display:flex;align-items:center;min-height:44px}
+  .footer-grid div:first-child{gap:10px}
+  .footer-bottom{align-items:center;padding-top:8px}
+  .footer-bottom a{display:inline-flex;align-items:center;min-height:44px}
+  .arrow{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+  .link-u{display:inline-block;padding-top:18px}
+  .links{gap:0 24px !important;flex-wrap:wrap}
+  .links a{display:inline-flex;align-items:center;min-height:44px}
+  .more{padding-top:0}
+  .more summary{min-height:44px}
+  .person a{display:inline-flex;align-items:center;min-height:44px}
+  .chip{display:inline-flex;align-items:center;min-height:44px;padding-top:0;padding-bottom:0}
+  .chip-term{min-height:40px;padding:0 12px}
+  .wk-seg button{min-height:44px;padding:0 18px}
+  .wk-terms li span{line-height:2.2}
+
+  /* Kleinstschrift auf 12px anheben */
+  .footer-grid .h,.status,.facts dt,.candidates .tag,.tl-years,.tl-bar,.wk-note .meta,.hero .overline,.ph span{font-size:12px}
+
+  /* Weinkeller: Abstimmungen und Reifeplan */
+  .candidates li{grid-template-columns:28px 1fr;row-gap:2px}
+  .candidates .tag{grid-column:2}
+  .vote{padding:24px}
+  .candidates li.winner{margin:0 -12px;padding:14px 12px}
+  .tl-w{display:none}
+  .tl-bar{padding:0 8px;letter-spacing:.04em}
+
+  /* Weinkarte: Länderleiste bleibt beim Scrollen erreichbar, lange Texte einklappbar */
+  .wk-head{display:contents}
+  .wk-countrynav{position:sticky;top:68px;z-index:20;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--bg);margin:-28px calc(-1*var(--pad)) -20px;padding:10px var(--pad);border-bottom:1px solid var(--line)}
+  .wk-countrynav::-webkit-scrollbar{display:none}
+  .wk-countrynav .chip{flex:none;min-height:40px;background:var(--white)}
+  .wk-country,.wk-region,.wk-terms li{scroll-margin-top:60px}
+  .wk-region-body > p.is-clamped{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
+  .wk-more{align-self:flex-start;min-height:44px;margin:-12px 0 -8px;padding:0;background:none;border:0;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);cursor:pointer}
+  .wk-map .wk-hit{stroke:none !important}
+  .wk-more::before{content:"+ ";font-family:var(--serif);font-size:18px}
+  .wk-more[aria-expanded="true"]::before{content:"– "}
+}
+/* Touch-Geräte: kein «hängender» Hover-Effekt nach dem Antippen */
+@media (hover:none){
+  .motion .btn:hover{transform:none}
+  .motion .card:hover img,.motion .bottle:hover img,.motion .person:hover img,.motion .feature:hover img{transform:none}
+}
